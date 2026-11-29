@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-26T06:59:12.664573+00:00",
+  "timestamp": "2026-11-29T05:48:26.419807+00:00",
   "repo": "cbor-wg/draft-ietf-cbor-serialization",
   "labels": [
     {
@@ -4806,6 +4806,73 @@
       "mergeCommit": null,
       "comments": [],
       "reviews": []
+    },
+    {
+      "number": 110,
+      "id": "PR_kwDOQYX63c8AAAABSOi8_A",
+      "title": "Remove definition of CDDL Control operators",
+      "url": "https://github.com/cbor-wg/draft-ietf-cbor-serialization/pull/110",
+      "state": "OPEN",
+      "author": "laurencelundblade",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-11-26T22:47:16Z",
+      "updatedAt": "2026-11-27T03:17:34Z",
+      "baseRepository": "cbor-wg/draft-ietf-cbor-serialization",
+      "baseRefName": "main",
+      "baseRefOid": "77d98e0e92b37ff7ed479cb71d62aeacaafd1b30",
+      "headRepository": "cbor-wg/draft-ietf-cbor-serialization",
+      "headRefName": "rm-cddl",
+      "headRefOid": "db1241d47810c6c0fe93d6d3020ade3915764da5",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOQYX63c8AAAABapNUXQ",
+          "commit": {
+            "abbreviatedOid": "db1241d"
+          },
+          "author": "rohanmahy",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-11-27T03:16:53Z",
+          "updatedAt": "2026-11-27T03:16:54Z",
+          "comments": [
+            {
+              "originalPosition": 53,
+              "body": "```suggestion\n\n# IANA Considerations\n\nThis document requires no action by IANA.\n\n```",
+              "createdAt": "2026-11-27T03:16:54Z",
+              "updatedAt": "2026-11-27T03:16:54Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOQYX63c8AAAABapNkIg",
+          "commit": {
+            "abbreviatedOid": "db1241d"
+          },
+          "author": "rohanmahy",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-11-27T03:17:34Z",
+          "updatedAt": "2026-11-27T03:17:34Z",
+          "comments": [
+            {
+              "originalPosition": 53,
+              "body": "You still need an IANA considerations section, even if it says to do nothing.",
+              "createdAt": "2026-11-27T03:17:34Z",
+              "updatedAt": "2026-11-27T03:17:34Z"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
