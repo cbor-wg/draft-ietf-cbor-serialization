@@ -215,7 +215,7 @@ One interpretation of {{-cbor}} is that, absent any specification, a decoder is 
 {{-cbor}} defines this full set of variants without naming it; this document introduces the name "general serialization" for it in {{GeneralSerialization}}.
 
 In practice, however, decoders for CWT and other CBOR-based protocols often omit support for indefinite lengths and other variations because of the added complexity, and encoders accordingly avoid them.
-An encoder emitting indefinite lengths would still be fully conforming, yet could fail against such a decoder.
+An encoder emitting indefinite lengths would still be fully conforming, yet could fail against decoders in the wild.
 This practice has rarely caused problems, but it means interoperability rests on convention rather than on the specifications themselves.
 {{Recommendations}} addresses this.
 
@@ -514,7 +514,7 @@ See {{PreferredPlusSerialization}} and {{NaN}} for details on, and the rationale
 Note that in deterministic serialization, any bignum that can be represented as an integer must be encoded as an integer.
 This rule is inherited from preferred-plus serialization ({{PreferredPlusSerialization}}), just as {{Section 4.2.1 of -cbor}} inherits this requirement from preferred serialization.
 
-See also {{DeterministicConsiderations}} for considerations involved in designing a deterministic protocol that extend beyond serialization.
+See also {{DeterministicConsiderations}} for considerations beyond serialization that arise when designing a deterministic protocol.
 
 
 
@@ -529,6 +529,9 @@ See also {{DeterministicConsiderations}} for considerations involved in designin
 
 1. Decoders MUST meet the decoder requirements described in {{PreferredPlusDecoding}}.
 That is, deterministic encoding imposes no requirements over and above the requirements for decoding preferred-plus serialization.
+
+Note that a conforming deterministic decoder may accept any of or all of general serialization.
+It may also reject all non-deterministic serialization as described in {{CheckingDecoder}}.
 
 ## When to use Deterministic Serialization {#WhenDeterministic}
 
@@ -560,7 +563,7 @@ However, note that deterministic serialization is never a substitute for general
 
 ## Map Ordering
 
-Map ordering in the serialization layer is only to provide determinism and is entirely orthogonal to map ordering at the data model and application layer.
+Sorting map keys during serialization serves only to make the encoding deterministic; maps remain unordered in the data model.
 
 ### Ordering at the Serialization Layer
 
@@ -577,16 +580,12 @@ A checking decoder for deterministic serialization therefore rejects unordered m
 
 ### Ordering at the Data Model Layer
 
-Essentially there is no map ordering at the data model layer; applications and implementations can not rely on it.
+Maps are unordered in every CBOR data model, and {{Section 5.6 of -cbor}} forbids CBOR-based protocols from giving meaning to the order of a map's entries.
+Protocol designs cannot rely on a map's encoded order, just as they cannot rely on the encoded order of members in a JSON object.
 
-The CBOR data model for maps clearly indicates that they are not ordered (see {{Section 5.6 of -cbor}}).
-This is the same as for JSON objects.
-
-Some programming environments, like the Go programming language, provide no ordering guarantees for maps.
-A CBOR decoder is under no obligation to present a map in the order it was received.
-Even if a map is deterministically encoded, it may not be presented at the application layer in map key order.
-
-A particular CBOR library or a particular programming environment may present sorted maps to the CBOR application if it wishes, but this is a feature of the library or programming environment only; protocols or system designs can not expect it at the application layer, even when deterministic serialization is required.
+Some libraries and programming environments present maps in the encoded order or in a sorted order, but CBOR never requires either.
+A decoder can give a map's entries to the application in any order, regardless of the order in which they were encoded.
+For example, in the Go programming language, built-in maps have no defined iteration order, so a Go decoder that returns them does not preserve the encoded order.
 
 
 # Special Serializations {#SpecialSerializations}
@@ -1150,7 +1149,7 @@ Its serialization can be described in three parts:
 
 ## COSE Payload Serialization {#COSEPayload}
 
-The signed payload may or may not be CBOR, but assume that it is, perhaps a CWT or EAT.
+The signed payload may or may not be CBOR, but assume that it is, perhaps a CWT or Entity Attestation Token (EAT).
 The payload is transmitted from the signer/sender fully intact all the way to the verifier/receiver.
 Because it is transmitted fully intact, CBOR is a binary protocol and intermediaries do not do things like wrap long lines or add base 64 encoding or such, it is not special in any way and COSE imposes no serialization restrictions on it at all.
 That is, it can use any serialization it wants.
@@ -1158,7 +1157,7 @@ The serialization is selected by the protocol that defines the payload, not by C
 
 This highlights the principle that determinism is often NOT needed for signing and hashing described in {{WhenDeterministic}}.
 
-It is also worth noting that the payload is a byte string wrapped.
+It is also worth noting that the payload is byte string wrapped.
 This is not for determinism, armoring or canonicalization.
 It is so that the payload can be any data format, including not CBOR.
 It is also so CBOR libraries can return the CBOR-encoded payload for processing by the verification algorithms.
