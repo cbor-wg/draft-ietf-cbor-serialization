@@ -4,9 +4,9 @@
 
 CBOR                                                        L. Lundblade
 Internet-Draft                                       Security Theory LLC
-Updates: 8949 (if approved)                             26 November 2026
+Updates: 8949 (if approved)                              2 December 2026
 Intended status: Standards Track                                        
-Expires: 30 May 2027
+Expires: 5 June 2027
 
 
                    CBOR Serialization and Determinism
@@ -65,7 +65,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 30 May 2027.
+   This Internet-Draft will expire on 5 June 2027.
 
 Copyright Notice
 
@@ -123,9 +123,10 @@ Table of Contents
    7.  New Tag Data Model Rule
    8.  Security Considerations
      8.1.  Covert Channel
-   9.  References
-     9.1.  Normative References
-     9.2.  Informative References
+   9.  IANA Considerations
+   10. References
+     10.1.  Normative References
+     10.2.  Informative References
    Appendix A.  Specifying a Fully Deterministic Protocol
      A.1.  Protocol Data Definition
      A.2.  Text Strings and Unicode
@@ -1009,9 +1010,13 @@ Table of Contents
    described in Appendix G can reveal unexpected variation, and so
    expose an attack, but cannot prevent one.
 
-9.  References
+9.  IANA Considerations
 
-9.1.  Normative References
+   This document requires no action by IANA.
+
+10.  References
+
+10.1.  Normative References
 
    [IEEE754]  IEEE, "IEEE Standard for Floating-Point Arithmetic", IEEE
               Std 754-2019, DOI 10.1109/IEEESTD.2019.8766229,
@@ -1037,7 +1042,7 @@ Table of Contents
               DOI 10.17487/RFC8949, December 2020,
               <https://www.rfc-editor.org/rfc/rfc8949>.
 
-9.2.  Informative References
+10.2.  Informative References
 
    [CTAP2]    W3C, "Client To Authenticator Protocol v2",
               <https://fidoalliance.org/specs/fido-v2.0-ps-20190130/
