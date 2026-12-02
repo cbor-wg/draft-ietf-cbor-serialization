@@ -658,6 +658,10 @@ The primary safeguard is to ensure the CBOR encoding library used is trustworthy
 Checking for preferred-plus or deterministic serialization as described in {{CheckingDecoder}} can reveal unexpected variation, and so expose an attack, but cannot prevent one.
 
 
+# IANA Considerations
+
+This document requires no action by IANA.
+
 --- back
 
 
