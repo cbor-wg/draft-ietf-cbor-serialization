@@ -353,6 +353,18 @@ It is described as follows:
 
 A decoder claiming to support general serialization MUST accept and decode all the various encodings for the data types it supports.
 
+## Bignums in General Serialization
+
+In general serialization, the content of tag 2 or tag 3 can be an empty byte string.
+{{Section 3.4.3 of -cbor}} does not explicitly define the meaning of this case.
+It mentions the empty byte string only in a parenthetical about preferred serialization, where that case never occurs.
+For general serialization, this document defines the value of these tags when their content is an empty byte string:
+
+* Tag 2 has the value 0
+* Tag 3 has the value -1
+
+The bignum decoding rules for general serialization are the same as those for preferred-plus given in {{PreferredPlusDecoding}}.
+
 
 ## Default Serialization
 
