@@ -485,7 +485,7 @@ The differences are:
 
 * Encoders use only definite lengths; this is a requirement, not a preference.
 * Encoders emit only the half-precision quiet NaN.
-* Decoders ignore leading zeros in bignums and accept the empty byte string as zero.
+* Decoders ignore leading zeros in bignums and accept the empty byte string.
 
 These differences are unlikely to affect real-world implementations and many implementations are already close to conforming.
 
@@ -528,7 +528,7 @@ See also {{DeterministicConsiderations}} for considerations involved in designin
 ## Decoder Requirements {#DeterministicDecoding}
 
 1. Decoders MUST meet the decoder requirements described in {{PreferredPlusDecoding}}.
-That is, deterministic encoding imposes no requirements over and above the requirements for decoding preferred-plus serialization.
+That is, deterministic decoding imposes no requirements over and above the requirements for decoding preferred-plus serialization.
 
 ## When to use Deterministic Serialization {#WhenDeterministic}
 
@@ -545,6 +545,9 @@ The Sig_structure, defined in {{Section 4.4 of -COSE}}, is an example of this re
 Such designs are often chosen to reduce data size, preserve privacy, or meet other design constraints.
 
 See the more detailed, COSE-based example in {{COSESerialization}}.
+
+Receivers that rely on deterministic encoding may wish to verify it; see {{CheckingDecoder}}.
+
 
 ### Decoding Deterministic Serialization and Relation to Preferred-Plus Serialization
 
@@ -1025,7 +1028,7 @@ Applications that rely on deterministic serialization may use serialization chec
 A protocol that depends on deterministic serialization may recommend or require its decoders to perform serialization checking.
 CBOR libraries may offer serialization checking as a selectable option, at some cost in code size and processing.
 
-Serialization checking may enhance security in certain contexts, but such checking is never a substitute for complete well-formedness checking.
+Serialization checking may enhance security in certain contexts, but such checking is never a substitute for complete well-formedness and validity checking.
 All CBOR decoders &mdash; regardless of their capabilities, modes, or optional features &mdash; must perform full well-formedness checking.
 They must also reject well-formed input that uses features they do not support.
 For example, a decoder that does not support indefinite-length items rejects them because they are unsupported, not because it is acting as a checking decoder.
@@ -1268,7 +1271,7 @@ It applies only to CBOR libraries that implement serialization conformance check
 Testing a checking decoder for a target serialization type is typically performed as follows: for each example, supply the decoder with every representation permitted under general serialization except those allowed for the target serialization type.
 Decoding each such input must result in a conformance-checking error.
 
-General-serialization decoders are not tested in this way, since they must accept all valid serialization forms.
+General-serialization decoders are not tested in this way, since they must accept all well-formed serialization.
 
 
 ### Non-Checking Decoder Test {#NonChecking}
