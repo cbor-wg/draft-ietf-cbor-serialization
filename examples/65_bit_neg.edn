@@ -1,5 +1,5 @@
 {
-   "description": "Largest negative integer" ,
+   "description": "Most negative integer for major type 1",
    "edn-representations" : ["-18446744073709551616"] ,
    "general-serializations": [h'3bffffffffffffffff',
                               h'c348ffffffffffffffff'],

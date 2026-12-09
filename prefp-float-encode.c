@@ -42,7 +42,7 @@
 /* Converting double to single; _EXP are biased double exponents */
 #define D2S_SIGN_SHIFT       32
 #define D2S_BIAS_DIFF_EXP   (1023 - 127)
-#define D2S_MIN_NORM_EXP     898
+#define D2S_MIN_NORM_EXP     897
 #define D2S_MIN_SUBNORM_EXP  874
 #define D2S_SUBNORM_SHIFT    926
 #define D2S_MAX_NORM_EXP     1150
